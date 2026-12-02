@@ -63,15 +63,22 @@ def choose(drafts):
     champion_key = None
     champion_total = 0
     champion_position = 0
+    runner_position = 0
+    runner_total = 0
     for position, draft in enumerate(drafts):
         total, twist = grade(draft)
         key = (total, twist, -len(draft["text"]), -position)
         if champion_key is None or key > champion_key:
+            runner_position = champion_position
+            runner_total = champion_total
             champion = draft
             champion_key = key
             champion_total = total
             champion_position = position
-    return champion, champion_position, champion_total
+        elif total > runner_total:
+            runner_position = position
+            runner_total = total
+    return champion, champion_position, champion_total, runner_position, runner_total
 def polish(draft):
     fixes = (("then remembered", "remembered"), ("and found I've", "and found out I've"))
     polished = draft
@@ -117,7 +124,7 @@ def confirm(path, line):
     if decoded != decoded.strip():
         raise ValueError("entry has stray whitespace")
 def main():
-    winner, position, total = choose(DRAFTS)
+    winner, position, total, runner_position, runner_total = choose(DRAFTS)
     line = polish(winner["text"])
     problems = guard(line)
     if problems:
@@ -133,6 +140,7 @@ def main():
         return False
     confirm(target, line)
     print(f"winner: draft {position + 1} of {len(DRAFTS)}, weighted score {total}")
+    print(f"margin: {total - runner_total} points over draft {runner_position + 1} ({runner_total} points)")
     print(f"entry: {line}")
     print(f"chars: {len(line)}, bytes: {len(line.encode('utf-8'))}")
     print(f"sha256: {hashlib.sha256(line.encode('utf-8')).hexdigest()}")

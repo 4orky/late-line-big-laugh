@@ -24,7 +24,7 @@ The winning draft started with two small drags: a filler word ("then remembered"
 
 ## Running it
 
-Run it with `python3 main.py`. It prints the winning draft's number, its weighted score, the entry itself, and the entry's SHA-256. Two runs produce byte-identical output: no network, no disk reads, no randomness, no clock.
+Run it with `python3 main.py`. It prints the winning draft's number, its weighted score, the margin over the runner-up draft, the entry itself, and the entry's SHA-256. Two runs produce byte-identical output: no network, no disk reads, no randomness, no clock.
 
 Before the file is trusted, the program re-reads it and checks it eight ways: 95 characters, 95 bytes, byte-sum mod 7919 of 571, SHA-256 `b01e7ac8d4cb1494e3d9e3b5ff51f1babd14827a021200b407ec367bb0b83910`, the opening "I left on time,", the closing "never owned an iron.", no stray whitespace, and byte-equality with the polished line. A silent edit to the winning line fails loudly instead of shipping.
 
